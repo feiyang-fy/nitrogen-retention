@@ -1050,30 +1050,4 @@ theme(legend.position = "right",
       plot.title = element_text(family='Roboto-Thin', size=20, hjust=0.5),
       plot.margin = unit(c(1,2,1,2), 'cm'))
 
-##############################################################################
-##Fig5-a
-nitrogen_info<-read.csv("nitrogen_info1.csv")
-nitrogen_info$type<-factor(nitrogen_info$type,levels=c("Grassland","Forest","Wetland","Agricultural land"))
-library(data.table)
-library(ggcorrplot)
-library(colorspace)
-library(Hmisc)
-library(vegan)
-library(tidyverse)
-library(ggplot2)
-library(ggsci)
-library(ggpubr)
 
-p=nitrogen_info %>% ggplot(aes(x=NIRI,y=TN,color=type,fill=type))+
-  geom_point(size=3,alpha=0.5,aes(color=type))+
-  geom_smooth(method = "lm", formula = y~x,linetype=2)+ 
-  theme_bw()+
-  theme(
-    panel.grid.major = element_blank(),panel.grid.minor = element_blank(),
-    legend.position = "bottom"
-  )+
-  stat_cor(method="pearson")+
-  scale_fill_manual(values=c("#367168","#7F9793","#586384","#C17360"))+
-  scale_color_manual(values=c("#367168","#7F9793","#586384","#C17360"))+
-  xlab("NIRI")+
-  ylab("TN")
